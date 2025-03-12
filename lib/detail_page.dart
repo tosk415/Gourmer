@@ -16,48 +16,52 @@ class DetailPage extends StatelessWidget {
             style: TextStyle(color: ColorStyle.gourmer, fontWeight: FontWeight.bold)
         ),
       ),
-      body: Container(
-        color: ColorStyle.background,
-        child: Column(
-          children: [
-            Container(
-              height: 275,
-              width: double.infinity,
-              child: Image.network(
-                restaurant['photo']['mobile']['l'],
-                fit: BoxFit.cover,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.all(10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    restaurant['name'],
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+      body: ListView(
+        children: [
+          Container(
+            color: ColorStyle.background,
+            child: Column(
+              children: [
+                Container(
+                  height: 275,
+                  width: double.infinity,
+                  child: Image.network(
+                    restaurant['photo']['mobile']['l'],
+                    fit: BoxFit.cover,
                   ),
-                  const SizedBox(height: 20),
-                  Text(
-                    '店舗情報',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        restaurant['name'],
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 20),
+                      Text(
+                        '店舗情報',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 10),
+                      _RestaurantInfo('住所', restaurant['address']),
+                      _Divider(),
+                      _RestaurantInfo('アクセス', restaurant['mobile_access']),
+                      _Divider(),
+                      _RestaurantInfo('営業時間', restaurant['open']),
+                      _Divider(),
+                      _RestaurantInfo('定休日', restaurant['close']),
+                      _Divider(),
+                    ],
                   ),
-                  const SizedBox(height: 10),
-                  _RestaurantInfo('住所', restaurant['address']),
-                  _Divider(),
-                  _RestaurantInfo('アクセス', restaurant['mobile_access']),
-                  _Divider(),
-                  _RestaurantInfo('営業時間', restaurant['open']),
-                  _Divider(),
-                  _RestaurantInfo('定休日', restaurant['close']),
-                  _Divider(),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        ],
+      )
     );
   }
 

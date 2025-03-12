@@ -91,7 +91,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                     Row(
                       children: [
                         Icon(Icons.directions),
-                        Expanded(child:Text(restaurant['access'])),
+                        Expanded(child:Text(restaurant['mobile_access'])),
                         IconButton(
                             onPressed: _toggleBookmark,
                             icon: Icon(
