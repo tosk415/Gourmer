@@ -50,6 +50,12 @@ class _HomePageState extends State<HomePage> {
           title: const Text('Gourmer', style: TextStyle(color: ColorStyle.gourmer)),
           actions: <Widget>[
             IconButton(
+              onPressed: () {
+                Navigator.of(context).pushNamed('/favorite');
+              },
+              icon: Icon(Icons.bookmark),
+            ),
+            IconButton(
                 onPressed: () async{
                   final int? newRange = await Navigator.of(context).pushNamed('/setting') as int?;
                   if (newRange != null) {

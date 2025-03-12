@@ -11,6 +11,7 @@ class ColorStyle {
   static const Color black = Color(0xFF000000);
   static const Color border = Color(0xFFC7C7C7);
   static const Color moon = Color(0xFF1E3A8A);
+  static const Color bookmark = Color(0xFFFFC107);
 }
 
 const Map<int, String> rangeList = {

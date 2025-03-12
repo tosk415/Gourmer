@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gourmer/favorite_page.dart';
 import 'package:gourmer/home_page.dart';
 import 'package:gourmer/setting_page.dart';
 import 'package:gourmer/detail_page.dart';
@@ -21,6 +22,7 @@ class MyApp extends StatelessWidget {
         '/home': (BuildContext context) => const HomePage(),
         '/setting': (BuildContext context) => const SettingPage(),
         '/detail': (BuildContext context) => const DetailPage(),
+        '/favorite': (BuildContext context) => const FavoritePage(),
       },
       home: const HomePage(),
     );
