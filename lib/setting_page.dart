@@ -16,7 +16,10 @@ class _SettingPageState extends State<SettingPage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: ColorStyle.white,
-        title: const Text('Gourmer', style: TextStyle(color: ColorStyle.gourmer)),
+        title: const Text(
+            'Gourmer',
+            style: TextStyle(color: ColorStyle.gourmer, fontWeight: FontWeight.bold)
+        ),
         bottom: PreferredSize(
             preferredSize: Size.fromHeight(1),
             child: Container(

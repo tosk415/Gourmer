@@ -63,9 +63,19 @@ class _RestaurantCardState extends State<RestaurantCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                children: <Widget>[
-                  Expanded(child: Image.network(restaurant["photo"]["mobile"]["l"])),
-                  const SizedBox(width: 5),
+                children: [
+                  Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.only(topLeft: Radius.circular(10)),
+                        child: Image.network(
+                          restaurant["photo"]["mobile"]["l"],
+                          height: 180,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                  ),
+                  const SizedBox(width: 10),
                   Expanded(
                       child: Text(
                           restaurant['name'],

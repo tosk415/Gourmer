@@ -11,7 +11,10 @@ class DetailPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: ColorStyle.white,
-        title: const Text('Gourmer', style: TextStyle(color: ColorStyle.gourmer)),
+        title: const Text(
+            'Gourmer',
+            style: TextStyle(color: ColorStyle.gourmer, fontWeight: FontWeight.bold)
+        ),
       ),
       body: Container(
         color: ColorStyle.background,
