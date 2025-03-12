@@ -26,8 +26,8 @@ class DetailPage extends StatelessWidget {
                   height: 275,
                   width: double.infinity,
                   child: Image.network(
-                    restaurant['photo']['mobile']['l'],
-                    fit: BoxFit.cover,
+                    restaurant['photo']['pc']['l'],
+                    fit: BoxFit.contain,
                   ),
                 ),
                 const SizedBox(height: 10),
