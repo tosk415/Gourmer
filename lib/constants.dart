@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-// APIキー
-const String apikey = "59290ee026dbc332";
-
 // 色スタイル
 class ColorStyle {
   static const Color gourmer = Color(0xFFD0111B); // 'Gourmer'のテーマカラー
