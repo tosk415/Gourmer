@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 
 class RestaurantCard extends StatefulWidget {
-  final restaurant;
+  final restaurant; // レストラン情報を受け取る変数
 
   const RestaurantCard({
     super.key,
@@ -16,29 +16,33 @@ class RestaurantCard extends StatefulWidget {
 }
 
 class _RestaurantCardState extends State<RestaurantCard> {
-  bool isBookmark = false;
+  bool isBookmark = false; // ブックマーク状態を管理
 
   @override
   void initState() {
     super.initState();
-    _loadBookmarkState();
+    _loadBookmarkState(); // 初期化時にブックマークの状態を取得
   }
 
+  // SharedPreferences(端末内データ)からブックマークの状態を取得
   Future<void> _loadBookmarkState() async{
-    final prefs = await SharedPreferences.getInstance();
+    final prefs = await SharedPreferences.getInstance(); // SharedPreferencesのインスタンスを取得
     setState(() {
-      isBookmark = prefs.getBool(widget.restaurant['id']) ?? false;
+      isBookmark = prefs.getBool(widget.restaurant['id']) ?? false; // idに対応するブックマーク状態を取得
     });
   }
 
+  // ブックマーク状態を切り替える関数
   Future<void> _toggleBookmark() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       isBookmark = !isBookmark;
       if (isBookmark) {
+        // ブックマーク状態をONにし、お気に入りリストに情報を追加
         prefs.setBool(widget.restaurant['id'], true);
         prefs.setString('restaurant_${widget.restaurant['id']}', jsonEncode(widget.restaurant));
       } else {
+        // ブックマーク状態をOFFにし、お気に入りリストからも削除
         prefs.remove(widget.restaurant['id']);
         prefs.remove('restaurant_${widget.restaurant['id']}');
       }
@@ -50,6 +54,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
     final restaurant = widget.restaurant;
 
     return GestureDetector(
+      // 選択したレストラン情報を詳細画面へ渡す
       onTap: () {
         Navigator.of(context).pushNamed('/detail', arguments: restaurant);
       },
@@ -64,6 +69,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
             children: [
               Row(
                 children: [
+                  // 店舗画像を表示(サムネイル画像)
                   Expanded(
                       child: ClipRRect(
                         borderRadius: BorderRadius.only(topLeft: Radius.circular(10)),
@@ -71,11 +77,12 @@ class _RestaurantCardState extends State<RestaurantCard> {
                           restaurant["photo"]["mobile"]["l"],
                           height: 180,
                           width: double.infinity,
-                          fit: BoxFit.cover,
+                          fit: BoxFit.cover, // アスペクト比を保ったまま拡大
                         ),
                       )
                   ),
                   const SizedBox(width: 10),
+                  // 店舗名を表示(店舗名称)
                   Expanded(
                       child: Text(
                           restaurant['name'],
@@ -91,21 +98,24 @@ class _RestaurantCardState extends State<RestaurantCard> {
                     Row(
                       children: [
                         Icon(Icons.directions),
-                        Expanded(child:Text(restaurant['mobile_access'])),
+                        Expanded(child:Text(restaurant['mobile_access'])), // 携帯用交通アクセスを表示
+                        // ブックマーク
                         IconButton(
                             onPressed: _toggleBookmark,
                             icon: Icon(
-                                isBookmark ? Icons.bookmark : Icons.bookmark_border,
-                                color: isBookmark ? ColorStyle.bookmark : ColorStyle.black,
+                                isBookmark ? Icons.bookmark : Icons.bookmark_border, // ON: 塗りつぶし, OFF: 枠線
+                                color: isBookmark ? ColorStyle.bookmark : ColorStyle.black, // ON: 黄色, OFF: (なし)
                             )
                         ),
                       ],
                     ),
                     Row(
                       children: [
+                        // レストランのジャンルを表示
                         Icon(Icons.sell),
                         Text(restaurant['genre']['name']),
                         const SizedBox(width: 5),
+                        // レストランのディナー予算を表示
                         Icon(Icons.dark_mode),
                         Text(restaurant['budget']['name']),
                       ],

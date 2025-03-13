@@ -6,6 +6,7 @@ class DetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 選択されたレストラン情報を取得
     final restaurant = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
 
     return Scaffold(
@@ -22,15 +23,17 @@ class DetailPage extends StatelessWidget {
             color: ColorStyle.background,
             child: Column(
               children: [
+                // レストランの画像を表示
                 Container(
                   height: 275,
                   width: double.infinity,
                   child: Image.network(
                     restaurant['photo']['pc']['l'],
-                    fit: BoxFit.contain,
+                    fit: BoxFit.contain, // アスペクト比を保ったまま拡大
                   ),
                 ),
                 const SizedBox(height: 10),
+                // レストランの店舗情報を表示
                 Container(
                   padding: const EdgeInsets.all(10),
                   child: Column(
@@ -48,6 +51,7 @@ class DetailPage extends StatelessWidget {
                       const SizedBox(height: 10),
                       _RestaurantInfo('住所', restaurant['address']),
                       _Divider(),
+                      // 携帯用交通アクセスを表示
                       _RestaurantInfo('アクセス', restaurant['mobile_access']),
                       _Divider(),
                       _RestaurantInfo('営業時間', restaurant['open']),
@@ -65,6 +69,7 @@ class DetailPage extends StatelessWidget {
     );
   }
 
+  // レストランの各情報を表示するカスタムウィジェット
   Widget _RestaurantInfo(String title, String context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,6 +91,7 @@ class DetailPage extends StatelessWidget {
     );
   }
 
+  // 情報の区切り線を表示するカスタムウィジェット
   Widget _Divider() {
     return const Divider(
       color: ColorStyle.graylight,

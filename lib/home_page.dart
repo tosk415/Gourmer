@@ -13,26 +13,30 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  List<dynamic> restaurants = [];
-  int selectedRange = 3;
+  List<dynamic> restaurants = []; // レストランのデータを格納するリスト
+  int selectedRange = 3; // 検索範囲の初期値(3: 1km)
 
   @override
   void initState() {
     super.initState();
-    fetchRestaurants();
+    fetchRestaurants(); // 初期化時にレストランデータを取得
   }
 
+  // 現在地周辺のレストランのデータを取得する関数
   Future<void> fetchRestaurants() async {
     try {
+      // 現在地を取得(location_service.dartから)
       Position position = await LocationService.determinPosition();
       print("取得した緯度経度: ${position.latitude}, ${position.longitude}");
 
+      // APIを使ってレストランのデータを取得(api_service.dartから)
       var data = await ApiService.fetchRestaurants(
           position.latitude,
           position.longitude,
           selectedRange,
       );
 
+      // レストランのデータをステートにセットし、UIを更新
       setState(() {
         restaurants = data;
       });
@@ -51,26 +55,30 @@ class _HomePageState extends State<HomePage> {
               'Gourmer',
               style: TextStyle(color: ColorStyle.gourmer, fontWeight: FontWeight.bold)
           ),
-          actions: <Widget>[
+          actions: [
+            // お気に入り画面への遷移ボタン
             IconButton(
               onPressed: () {
                 Navigator.of(context).pushNamed('/favorite');
               },
               icon: Icon(Icons.bookmark),
             ),
+            // 検索条件入力画面への遷移ボタン
             IconButton(
                 onPressed: () async{
+                  // 検索条件入力画面から新しい検索範囲を受け取る
                   final int? newRange = await Navigator.of(context).pushNamed('/setting') as int?;
                   if (newRange != null) {
                     setState(() {
-                      selectedRange = newRange;
+                      selectedRange = newRange; // 検索範囲を更新
                     });
-                    fetchRestaurants();
+                    fetchRestaurants(); // レストランのデータを再取得
                   }
                 },
                 icon: const Icon(Icons.tune)
             )
           ],
+          // appbarとbodyの境界線
           bottom: PreferredSize(
               preferredSize: Size.fromHeight(1),
               child: Container(
@@ -83,6 +91,7 @@ class _HomePageState extends State<HomePage> {
           color: ColorStyle.background,
           child: Column(
             children: [
+              // 現在の検索範囲を表示
               Container(
                 color: ColorStyle.white,
                 height: 45,
@@ -98,13 +107,16 @@ class _HomePageState extends State<HomePage> {
                   ],
                 ),
               ),
+              // レストランのリストを表示
               Expanded(
                   child: restaurants.isEmpty
-                      ? const Center(child: CircularProgressIndicator())
+                      ? const Center(child: CircularProgressIndicator()) // データ取得中に表示
                       : ListView.builder(
                           itemCount: restaurants.length,
                           itemBuilder: (BuildContext context, int index) {
+                            // 複数のレストラン情報から１つのレストラン情報を取得(順に)
                             var restaurant = restaurants[index];
+                            // レストランカードを表示(restaurant_card.dartへ)
                             return RestaurantCard(restaurant: restaurant);
                           }
                         ),
