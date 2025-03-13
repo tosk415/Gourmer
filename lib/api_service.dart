@@ -7,8 +7,8 @@ class ApiService {
   // ホットペッパーグルメAPIを使用してレストラン情報を取得するメソッド
   static Future<List<dynamic>> fetchRestaurants(double lat, double lng, int range) async {
     // エミュレーター用
-    double lat = 34.7026539; // 大阪駅の緯度
-    double lng = 135.4959649; // 大阪駅の経度
+    // double lat = 34.7026539; // 大阪駅の緯度
+    // double lng = 135.4959649; // 大阪駅の経度
 
     // APIのエンドポイントURLを作成
     var url = Uri.https(
