@@ -50,6 +50,7 @@ Dart 3.7.0
 
 #### こだわったポイント
 - フレームワークとビジュアルデザインをFigmaで作成してから実際にコードを書いた
+　(URL: https://www.figma.com/design/rBieKwJ1dBDgWd79RQIm7D/Gourmer?node-id=0-1&t=RcHydM2m3HQxz08r-1)
 - 飲食店をどうやって探しているのか調査し、実際に欲しい情報を載せた(参考：https://note.com/shin58/n/n096c0be64c25)
 
 #### デザイン面でこだわったポイント
